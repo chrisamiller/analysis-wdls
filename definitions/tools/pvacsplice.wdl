@@ -199,8 +199,8 @@ task pvacsplice {
     maxRetries: 2
     memory: "32GB"
     cpu: n_threads
-    docker: "griffithlab/pvactools:7.1.2"
-    disks: "local-disk ~{space_needed_gb} HDD"
+    docker: "griffithlab/pvactools:7.1.7"
+    disks: "local-disk ~{space_needed_gb} SSD"
   }
 
   # explicit typing required, don't inline

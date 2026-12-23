@@ -10,12 +10,12 @@ task generateQcMetrics {
 
   Int space_needed_gb = 10 + round(size([bam, refFlat, ribosomal_intervals], "GB"))
   runtime {
-    preemptible: 1
+    preemptible: 0
     maxRetries: 2
     memory: "18GB"
     docker: "mgibio/rnaseq:1.0.0"
     cpu: 1
-    disks: "local-disk ~{space_needed_gb} HDD"
+    disks: "local-disk ~{space_needed_gb} SSD"
   }
 
   # the mismatch between first and second here is intentional (and the nomenclature clash is stupid)

@@ -70,12 +70,12 @@ task pvacseq {
   Int space_needed_gb = 10 + round(input_size + phased_variants_size + reference_scores_size)
 
   runtime {
-    preemptible: 1
+    preemptible: 0
     maxRetries: 2
     memory: "32GB"
     cpu: n_threads
-    docker: "griffithlab/pvactools:7.1.2"
-    disks: "local-disk ~{space_needed_gb} HDD"
+    docker: "griffithlab/pvactools:7.1.7"
+    disks: "local-disk ~{space_needed_gb} SSD"
     bootDiskSizeGb: 50
   }
 

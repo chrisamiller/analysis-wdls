@@ -47,10 +47,10 @@ task pvacfuse {
   runtime {
     preemptible: 1
     maxRetries: 2
-    docker: "griffithlab/pvactools:7.1.2"
+    docker: "griffithlab/pvactools:7.1.7"
     memory: "32GB"
     cpu: n_threads
-    disks: "local-disk ~{space_needed_gb} HDD"
+    disks: "local-disk ~{space_needed_gb} SSD"
     bootDiskSizeGb: 50
   }
 
