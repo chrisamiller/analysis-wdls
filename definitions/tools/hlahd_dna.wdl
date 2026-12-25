@@ -9,16 +9,17 @@ task hlahdDna {
     File reference_fai
     Int threads = 8
     Int mem = 50
+    Int preemptible_tries = 1
   }
 
   Int space_needed_gb = 10 + round(5*size([cram, cram_crai, reference, reference_fai], "GB"))
   runtime {
-    preemptible: 1
+    preemptible: preemptible_tries
     maxRetries: 2
     memory: "~{mem}GB"
     cpu: threads 
     docker: "griffithlab/hlahd:1.0"
-    disks: "local-disk ~{space_needed_gb} HDD"
+    disks: "local-disk ~{space_needed_gb} SSD"
     bootDiskSizeGb: 3*space_needed_gb
   }
 

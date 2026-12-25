@@ -80,6 +80,8 @@ task regtools {
     File input_reference_gtf
 
     Int space_needed_gb
+    Int memory_gb = 44
+    Int preemptible_tries = 1
   }
 
   Map[String, String] strandness = {
@@ -106,11 +108,11 @@ task regtools {
   >>>
 
   runtime {
-    memory: "44GB"
-    preemptible: 1
+    memory: "~{memory_gb}GB"
+    preemptible: preemptible_tries
     maxRetries: 2
     docker: "griffithlab/regtools:release-1.0.0"
-    disks: "local-disk ~{space_needed_gb} HDD"
+    disks: "local-disk ~{space_needed_gb} SSD"
   }
 
   output {

@@ -14,15 +14,17 @@ task bamReadcount {
     String prefix = "NOPREFIX"
     File? indel_counting_bam
     File? indel_counting_bai
+    Int memory_gb = 16
+    Int preemptible_tries = 1
   }
 
   Int space_needed_gb = 15 + round(size([bam, bam_bai, reference, reference_fai, reference_dict, vcf], "GB"))
   runtime {
-    preemptible: 1
+    preemptible: preemptible_tries
     maxRetries: 2
     docker: "mgibio/bam_readcount_helper-cwl:1.2.1"
-    memory: "16GB"
-    disks: "local-disk ~{space_needed_gb} HDD"
+    memory: "~{memory_gb}GB"
+    disks: "local-disk ~{space_needed_gb} SSD"
   }
 
   String stdout_file = sample + "_bam_readcount.stdout"

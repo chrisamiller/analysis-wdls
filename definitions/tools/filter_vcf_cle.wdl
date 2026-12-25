@@ -4,15 +4,16 @@ task filterVcfCle {
   input {
     File vcf
     Boolean filter
+    Int preemptible_tries = 1
   }
 
   Int space_needed_gb = 10 + round(size(vcf, "GB")*2)
   runtime {
-    preemptible: 1
+    preemptible: preemptible_tries
     maxRetries: 2
     docker: "mgibio/samtools-cwl:1.16.1"
     memory: "4GB"
-    disks: "local-disk ~{space_needed_gb} HDD"
+    disks: "local-disk ~{space_needed_gb} SSD"
   }
 
   String do_filtering = if filter then "filter" else "0"

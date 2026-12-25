@@ -6,15 +6,16 @@ task filterVcfDocm {
     File normal_bam
     File tumor_bam
     Boolean filter_docm_variants
+    Int preemptible_tries = 1
   }
 
   Int space_needed_gb = 10 + round(size(docm_raw_variants, "GB")*2 + size([normal_bam, tumor_bam], "GB"))
   runtime {
-    preemptible: 1
+    preemptible: preemptible_tries
     maxRetries: 2
     docker: "mgibio/samtools-cwl:1.16.1"
     memory: "4GB"
-    disks: "local-disk ~{space_needed_gb} HDD"
+    disks: "local-disk ~{space_needed_gb} SSD"
   }
 
   String output_vcf_file = "docm_filtered_variants.vcf"

@@ -10,16 +10,17 @@ task survivor {
     Boolean estimate_sv_distance
     Int minimum_sv_size
     String cohort_name = "SURVIVOR-sv-merged.vcf"
+    Int preemptible_tries = 1
   }
 
   Int space_needed_gb = 10
   runtime {
-    preemptible: 1
+    preemptible: preemptible_tries
     maxRetries: 2
     docker: "mgibio/survivor-cwl:1.0.6.2"
     memory: "2GB"
     cpu: 1
-    disks: "local-disk ~{space_needed_gb} HDD"
+    disks: "local-disk ~{space_needed_gb} SSD"
   }
 
   command <<<

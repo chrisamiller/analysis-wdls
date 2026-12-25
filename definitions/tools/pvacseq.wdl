@@ -62,6 +62,7 @@ task pvacseq {
     Boolean run_ml_predictions = false
     Float? ml_threshold_accept
     Float? ml_threshold_reject
+    Int memory_gb = 32
   }
 
   Float input_size = size([input_vcf, input_vcf_tbi], "GB")
@@ -70,12 +71,12 @@ task pvacseq {
   Int space_needed_gb = 10 + round(input_size + phased_variants_size + reference_scores_size)
 
   runtime {
-    preemptible: 1
+    preemptible: 0
     maxRetries: 2
-    memory: "32GB"
+    memory: "~{memory_gb}GB"
     cpu: n_threads
-    docker: "griffithlab/pvactools:7.1.6"
-    disks: "local-disk ~{space_needed_gb} HDD"
+    docker: "griffithlab/pvactools:7.1.7"
+    disks: "local-disk ~{space_needed_gb} SSD"
     bootDiskSizeGb: 50
   }
 

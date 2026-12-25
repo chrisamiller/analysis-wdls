@@ -7,15 +7,16 @@ task addVepFieldsToTable {
     File? tsv
     String prefix = "variants"
     File? preferred_transcripts_tsv
+    Int preemptible_tries = 1
   }
 
   Int space_needed_gb = 10 + round(size([vcf, tsv], "GB")*2)
   runtime {
-    preemptible: 1
+    preemptible: preemptible_tries
     maxRetries: 2
     memory: "4GB"
     docker: "griffithlab/vatools:6.0.1"
-    disks: "local-disk ~{space_needed_gb} HDD"
+    disks: "local-disk ~{space_needed_gb} SSD"
   }
 
   command <<<

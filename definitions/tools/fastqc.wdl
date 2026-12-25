@@ -3,14 +3,16 @@ version 1.0
 task fastqc {
   input {
     Array[File] files
+    Int memory_gb = 32
   }
 
 
   Int space_needed_gb = 10 + round(size(files, "GB"))
   runtime {
-    memory: "32GB"
+    preemptible: 0
+    memory: "~{memory_gb}GB"
     docker: "mgibio/fastqc:0.11.9"
-    disks: "local-disk ~{space_needed_gb} HDD"
+    disks: "local-disk ~{space_needed_gb} SSD"
   }
 
   command <<<

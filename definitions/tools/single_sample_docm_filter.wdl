@@ -3,15 +3,16 @@ version 1.0
 task singleSampleDocmFilter {
   input {
     File docm_out
+    Int preemptible_tries = 1
   }
 
   Int space_needed_gb = 10 + round(size(docm_out, "GB"))
   runtime {
-    preemptible: 1
+    preemptible: preemptible_tries
     maxRetries: 2
     memory: "4GB"
     docker: "mgibio/perl_helper-cwl:1.0.0"
-    disks: "local-disk ~{space_needed_gb} HDD"
+    disks: "local-disk ~{space_needed_gb} SSD"
   }
 
   command <<<

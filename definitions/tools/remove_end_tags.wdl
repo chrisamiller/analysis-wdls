@@ -4,15 +4,16 @@ task removeEndTags {
   input {
     File vcf
     File vcf_tbi
+    Int preemptible_tries = 1
   }
 
   Int space_needed_gb = 10 + round(size(vcf, "GB")*2)
   runtime {
-    preemptible: 1
+    preemptible: preemptible_tries
     maxRetries: 2
     memory: "4GB"
     docker: "mgibio/bcftools-cwl:1.12"
-    disks: "local-disk ~{space_needed_gb} HDD"
+    disks: "local-disk ~{space_needed_gb} SSD"
   }
 
   String outfile = "pindel.noend.vcf.gz"
